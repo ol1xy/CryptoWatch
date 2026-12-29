@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MVVMDemo</string>
+    <string name="app_name">CryptoWatch</string>
     <string-array name="crypto_coins">
         <item>BTC</item>
         <item>ETH</item>
