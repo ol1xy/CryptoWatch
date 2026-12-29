@@ -1,3 +1,21 @@
 <resources>
     <string name="app_name">MVVMDemo</string>
+    <string-array name="crypto_coins">
+        <item>BTC</item>
+        <item>ETH</item>
+        <item>SOL</item>
+        <item>TON</item>
+        <item>LTC</item>
+    </string-array>
+
+    <string-array name="fiat_currencies">
+        <item>USD</item>
+        <item>EUR</item>
+        <item>RUB</item>
+        <item>JPY</item>
+    </string-array>
+
+    <string name="btn_refresh">Обновить</string>
+    <string name="convert">→</string>
+
 </resources>
