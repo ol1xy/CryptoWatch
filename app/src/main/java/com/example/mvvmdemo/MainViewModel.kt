@@ -3,6 +3,9 @@ package com.example.mvvmdemo
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -14,6 +17,26 @@ class MainViewModel: ViewModel() {
     val currentPrice = MutableLiveData<String>()
     val history = MutableLiveData<List<String>>(emptyList())
     val errorMessage = MutableLiveData<String?>()
+
+    private var timerJob: Job? = null
+    val isTimerRunning = MutableLiveData(false)
+
+
+    fun startTimer(crypto: String, fiat: String, intervalSeconds: Int) {
+        stopTimer()
+        isTimerRunning.value = true
+        timerJob = viewModelScope.launch { while (isActive) {
+            loadPrice(crypto, fiat)
+            delay(intervalSeconds * 1000L)
+        } }
+    }
+
+    fun stopTimer() {
+        timerJob?.cancel()
+        timerJob = null
+        isTimerRunning.value = false
+
+    }
 
     fun loadPrice(crypto: String, fiat: String) {
         viewModelScope.launch {

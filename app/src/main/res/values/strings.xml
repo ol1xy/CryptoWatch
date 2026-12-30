@@ -18,4 +18,7 @@
     <string name="btn_refresh">Обновить</string>
     <string name="convert">→</string>
 
+    <string name="interval_hint">Интервал (сек.)</string>
+    <string name="timer_start">Старт</string>
+
 </resources>

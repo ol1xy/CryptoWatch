@@ -55,6 +55,28 @@
         android:layout_height="wrap_content"
         android:text="@string/btn_refresh" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/et_interval"
+            android:layout_width="0dp"
+
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:hint="@string/interval_hint"
+            android:inputType="number" />
+
+        <Button
+            android:id="@+id/btn_timer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/timer_start" />
+    </LinearLayout>
+
     <ListView
         android:id="@+id/lv_history"
         android:layout_width="match_parent"
