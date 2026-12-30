@@ -2,13 +2,33 @@ package com.example.mvvmdemo
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainViewModel: ViewModel() {
-    val counter = MutableLiveData<Int>()
-    // Can also be written as:
-    // val counter: LiveData<Int> = MutableLiveData<Int>()
 
-    fun onIncrementClicked() {
-        counter.value = (counter.value ?: 0) + 1
+    private val apiClient = CryptoApiClient()
+    val currentPrice = MutableLiveData<String>()
+    val history = MutableLiveData<List<String>>(emptyList())
+    val errorMessage = MutableLiveData<String?>()
+
+    fun loadPrice(crypto: String, fiat: String) {
+        viewModelScope.launch {
+            try {
+                val price = apiClient.fetchPrice(crypto, fiat)
+                val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
+                val priceText = "$crypto → $fiat: %.2f".format(price)
+                currentPrice.value = priceText
+                history.value = listOf("[$time] $priceText") + (history.value ?: emptyList())
+            } catch (e: Exception) {
+                errorMessage.value = e.message ?: "Ошибка загрузки"
+            }
+        }
     }
+
+    fun clearError() { errorMessage.value = null }
+
 }
